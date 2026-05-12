@@ -8,155 +8,191 @@
 <style>
   body { background: var(--cream); }
 
-  .quiz-wrapper {
+  .page-wrapper {
     min-height: 100vh;
-    padding: 100px 24px 60px;
+    padding: 100px 24px 80px;
     display: flex;
     flex-direction: column;
     align-items: center;
   }
 
-  /* Progress bar */
-  .progress-container {
-    width: 100%; max-width: 560px;
-    margin-bottom: 48px;
+  .page-header {
+    text-align: center;
+    max-width: 560px;
+    margin-bottom: 40px;
   }
-  .progress-header {
-    display: flex; justify-content: space-between; align-items: center;
-    margin-bottom: 12px;
-  }
-  .progress-label { font-size: 12px; color: var(--text-light); letter-spacing: 0.5px; }
-  .progress-step { font-size: 13px; font-weight: 500; color: var(--blue-mid); }
-  .progress-track {
-    height: 3px; background: var(--blue-pale); border-radius: 10px; overflow: hidden;
-  }
-  .progress-fill {
-    height: 100%; background: var(--blue-mid); border-radius: 10px;
-    transition: width 0.5s ease; width: 0%;
-  }
+  .page-header h1 { font-size: clamp(32px, 5vw, 52px); margin-bottom: 10px; }
+  .page-header h1 em { font-style: italic; color: var(--gold); }
+  .page-header p { font-size: 15px; color: var(--text-mid); font-weight: 300; line-height: 1.7; }
 
-  /* Quiz steps */
-  .quiz-step { display: none; width: 100%; max-width: 560px; animation: fadeUp 0.5s ease both; }
-  .quiz-step.active { display: block; }
-
-  .quiz-step h2 {
-    font-size: clamp(26px, 4vw, 40px); margin-bottom: 8px; color: var(--blue-deep);
-  }
-  .quiz-step h2 em { font-style: italic; color: var(--gold); }
-  .quiz-desc { font-size: 15px; color: var(--text-mid); margin-bottom: 32px; font-weight: 300; }
-
-  /* Options grid */
-  .options-grid {
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 32px;
-  }
-  .options-grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
-
-  .option-card {
-    background: white; border: 1.5px solid var(--blue-pale); border-radius: 16px;
-    padding: 20px 14px; text-align: center; cursor: pointer;
-    transition: border-color 0.2s, background 0.2s, transform 0.15s;
-  }
-  .option-card:hover { border-color: var(--blue-soft); background: var(--blue-ultra); }
-  .option-card.selected {
-    border-color: var(--blue-mid); background: var(--blue-ultra);
-    transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(26,95,173,0.12);
-  }
-
-  .option-swatch {
-    width: 36px; height: 36px; border-radius: 50%; margin: 0 auto 10px;
-    border: 2px solid rgba(0,0,0,0.06);
-  }
-  .option-emoji { font-size: 26px; margin-bottom: 10px; display: block; }
-  .option-label { font-size: 13px; font-weight: 500; color: var(--text-dark); }
-  .option-sub { font-size: 11px; color: var(--text-light); margin-top: 4px; }
-
-  /* Couleur swatches */
-  .swatch-noir    { background: #1a1a1a; }
-  .swatch-blanc   { background: #f5f5f0; border-color: #ddd !important; }
-  .swatch-beige   { background: #d4b896; }
-  .swatch-bleu    { background: #4A90D9; }
-  .swatch-vert    { background: #5a9e6f; }
-  .swatch-rose    { background: #e8a0b0; }
-  .swatch-bordeaux{ background: #7c2d3b; }
-  .swatch-marron  { background: #7a4f35; }
-  .swatch-gris    { background: #9ca3af; }
-  .swatch-autre   { background: linear-gradient(135deg,#e8a0b0,#4A90D9,#5a9e6f); }
-
-  /* Résultat */
-  .result-card {
-    background: white; border-radius: 24px; padding: 36px;
+  /* MAIN CARD */
+  .main-card {
+    width: 100%;
+    max-width: 620px;
+    background: white;
+    border-radius: 28px;
+    padding: 36px;
     border: 1px solid rgba(26,95,173,0.08);
-    box-shadow: 0 20px 50px rgba(12,59,110,0.08);
-    margin-bottom: 24px;
-  }
-  .result-tag {
-    display: inline-flex; align-items: center; gap: 6px;
-    background: var(--blue-ultra); color: var(--blue-mid);
-    font-size: 11px; letter-spacing: 1px; text-transform: uppercase;
-    padding: 5px 14px; border-radius: 50px; margin-bottom: 20px;
-  }
-  .result-tag::before { content: '✦'; }
-
-  .result-recap {
-    font-size: 13px; color: var(--text-light); margin-bottom: 28px;
-    padding-bottom: 20px; border-bottom: 1px solid rgba(26,95,173,0.08);
-    font-style: italic;
+    box-shadow: 0 20px 60px rgba(12,59,110,0.07);
   }
 
-  .result-section { margin-bottom: 24px; }
-  .result-section-title {
-    font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px;
-    color: var(--text-light); margin-bottom: 12px;
+  /* TABS */
+  .tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 28px;
+    background: var(--blue-ultra);
+    border-radius: 14px;
+    padding: 5px;
+  }
+  .tab {
+    flex: 1; padding: 10px; border-radius: 10px; border: none;
+    background: transparent; font-family: 'DM Sans', sans-serif;
+    font-size: 13px; font-weight: 500; color: var(--text-mid);
+    cursor: pointer; transition: background 0.2s, color 0.2s;
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  .tab.active { background: white; color: var(--blue-deep); box-shadow: 0 2px 8px rgba(12,59,110,0.08); }
+
+  /* PANELS */
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  /* TEXT INPUT */
+  .tenue-label {
+    font-size: 12px; text-transform: uppercase; letter-spacing: 1px;
+    color: var(--text-light); margin-bottom: 10px; display: block;
+  }
+  .tenue-textarea {
+    width: 100%; min-height: 120px; border: 1.5px solid var(--blue-pale);
+    border-radius: 16px; padding: 16px; font-size: 15px;
+    font-family: 'DM Sans', sans-serif; color: var(--text-dark);
+    background: var(--blue-ultra); outline: none; resize: none;
+    transition: border-color 0.2s; line-height: 1.6;
+  }
+  .tenue-textarea:focus { border-color: var(--blue-soft); background: white; }
+  .tenue-textarea::placeholder { color: var(--text-light); }
+
+  /* OCCASION CHIPS */
+  .chips-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 24px; }
+  .chip {
+    padding: 7px 16px; border-radius: 50px; border: 1.5px solid var(--blue-pale);
+    background: white; font-size: 12px; font-weight: 500; color: var(--text-mid);
+    cursor: pointer; transition: all 0.2s; font-family: 'DM Sans', sans-serif;
+  }
+  .chip:hover { border-color: var(--blue-soft); color: var(--blue-mid); }
+  .chip.selected { background: var(--blue-deep); color: white; border-color: var(--blue-deep); }
+
+  /* PHOTO UPLOAD */
+  .upload-zone {
+    border: 2px dashed var(--blue-pale); border-radius: 20px;
+    padding: 40px 20px; text-align: center; cursor: pointer;
+    transition: border-color 0.2s, background 0.2s; position: relative;
+    background: var(--blue-ultra);
+  }
+  .upload-zone:hover { border-color: var(--blue-soft); background: #e5f0fb; }
+  .upload-zone.has-image { padding: 0; border-style: solid; overflow: hidden; }
+  .upload-zone input[type="file"] { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+  .upload-icon { font-size: 36px; margin-bottom: 12px; display: block; }
+  .upload-text { font-size: 15px; font-weight: 500; color: var(--blue-mid); margin-bottom: 6px; }
+  .upload-sub { font-size: 13px; color: var(--text-light); }
+  #preview-img {
+    width: 100%; max-height: 300px; object-fit: cover;
+    border-radius: 18px; display: none;
+  }
+  .remove-photo {
+    position: absolute; top: 10px; right: 10px;
+    background: rgba(0,0,0,0.5); color: white; border: none;
+    border-radius: 50%; width: 28px; height: 28px; font-size: 14px;
+    cursor: pointer; display: none; align-items: center; justify-content: center;
+    z-index: 2;
   }
 
-  .voile-chips { display: flex; flex-wrap: wrap; gap: 8px; }
-  .voile-chip-big {
-    display: inline-flex; align-items: center; gap: 8px;
-    background: var(--gold-light); border: 1px solid rgba(201,169,110,0.3);
-    border-radius: 50px; padding: 9px 18px; font-size: 13px; font-weight: 500; color: #7a5a1a;
+  /* ANALYSE BTN */
+  .analyse-btn {
+    width: 100%; background: var(--blue-deep); color: white;
+    border: none; border-radius: 50px; padding: 16px;
+    font-size: 15px; font-weight: 500; font-family: 'DM Sans', sans-serif;
+    cursor: pointer; transition: background 0.25s, transform 0.15s;
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    margin-top: 24px;
   }
-  .voile-chip-big::before { content: '✦'; font-size: 10px; color: var(--gold); }
+  .analyse-btn:hover:not(:disabled) { background: var(--blue-mid); transform: translateY(-1px); }
+  .analyse-btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
-  .matiere-chips { display: flex; gap: 8px; flex-wrap: wrap; }
-  .matiere-chip {
-    background: var(--blue-ultra); border: 1px solid var(--blue-pale);
-    border-radius: 50px; padding: 7px 16px; font-size: 12px; color: var(--blue-mid);
+  /* LOADING */
+  .loading {
+    display: none; text-align: center; padding: 40px 20px;
+  }
+  .loading.active { display: block; }
+  .loading-spinner {
+    width: 40px; height: 40px; border: 3px solid var(--blue-pale);
+    border-top-color: var(--blue-mid); border-radius: 50%;
+    animation: spin 0.8s linear infinite; margin: 0 auto 20px;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .loading-text { font-size: 15px; color: var(--text-mid); font-weight: 300; }
+  .loading-sub { font-size: 13px; color: var(--text-light); margin-top: 6px; }
+
+  /* RESULT */
+  .result-wrapper { display: none; }
+  .result-wrapper.active { display: block; }
+
+  .result-header {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 24px; padding-bottom: 20px;
+    border-bottom: 1px solid rgba(26,95,173,0.08);
+  }
+  .result-avatar {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: var(--blue-ultra); display: flex;
+    align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0;
+  }
+  .result-title { font-size: 16px; font-weight: 500; color: var(--blue-deep); }
+  .result-sub { font-size: 12px; color: var(--text-light); margin-top: 2px; }
+
+  .result-body {
+    font-size: 15px; color: var(--text-dark); line-height: 1.8;
+    font-weight: 300; white-space: pre-wrap;
   }
 
-  .nœud-box {
-    background: var(--blue-ultra); border-radius: 14px; padding: 16px;
-    font-size: 14px; color: var(--text-mid); line-height: 1.7; font-weight: 300;
+  /* SHOP SECTION */
+  .shop-box {
+    margin-top: 28px; background: var(--blue-deep);
+    border-radius: 20px; padding: 24px; text-align: center;
+  }
+  .shop-box h3 { color: white; font-size: 18px; margin-bottom: 6px; }
+  .shop-box p { color: rgba(255,255,255,0.6); font-size: 13px; margin-bottom: 18px; font-weight: 300; }
+  .shop-links { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  .shop-link {
+    background: var(--gold); color: white; padding: 10px 22px;
+    border-radius: 50px; font-size: 13px; font-weight: 500;
+    text-decoration: none; transition: opacity 0.2s;
+  }
+  .shop-link:hover { opacity: 0.85; }
+  .shop-link.secondary {
+    background: transparent; border: 1.5px solid rgba(255,255,255,0.3); color: white;
   }
 
-  /* Shop links placeholder */
-  .shop-section {
-    background: var(--blue-deep); border-radius: 20px; padding: 28px;
-    text-align: center; margin-bottom: 20px;
-  }
-  .shop-section h3 {
-    color: white; font-size: 20px; margin-bottom: 8px;
-  }
-  .shop-section p { color: rgba(255,255,255,0.6); font-size: 14px; margin-bottom: 20px; font-weight: 300; }
-  .shop-btn {
-    display: inline-flex; align-items: center; gap: 8px;
-    background: var(--gold); color: white; padding: 12px 28px;
-    border-radius: 50px; font-size: 14px; font-weight: 500; text-decoration: none;
-    transition: opacity 0.2s;
-  }
-  .shop-btn:hover { opacity: 0.85; }
-
-  .btn-recommencer {
-    width: 100%; background: transparent; border: 1.5px solid var(--blue-pale);
-    border-radius: 50px; padding: 14px; font-size: 14px; font-family: 'DM Sans', sans-serif;
+  .retry-btn {
+    width: 100%; margin-top: 16px; background: transparent;
+    border: 1.5px solid var(--blue-pale); border-radius: 50px;
+    padding: 13px; font-size: 14px; font-family: 'DM Sans', sans-serif;
     color: var(--blue-mid); cursor: pointer; transition: background 0.2s;
-    display: flex; align-items: center; justify-content: center; gap: 8px;
   }
-  .btn-recommencer:hover { background: var(--blue-ultra); }
+  .retry-btn:hover { background: var(--blue-ultra); }
+
+  /* ERROR */
+  .error-box {
+    display: none; background: #fef2f2; border: 1px solid #fecaca;
+    border-radius: 14px; padding: 16px; margin-top: 16px;
+    font-size: 14px; color: #991b1b; text-align: center;
+  }
+  .error-box.active { display: block; }
 
   @media (max-width: 600px) {
-    .options-grid { grid-template-columns: repeat(2, 1fr); }
-    .options-grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
+    .main-card { padding: 24px 18px; }
+    .page-wrapper { padding: 90px 16px 60px; }
   }
 </style>
 </head>
@@ -170,193 +206,303 @@
   </ul>
 </nav>
 
-<div class="quiz-wrapper">
+<div class="page-wrapper">
 
-  <!-- Progress bar -->
-  <div class="progress-container">
-    <div class="progress-header">
-      <span class="progress-label">Trouve ton style</span>
-      <span class="progress-step" id="progress-text">Étape 1 sur 3</span>
-    </div>
-    <div class="progress-track">
-      <div class="progress-fill" id="progress-bar"></div>
-    </div>
+  <div class="page-header fade-up">
+    <div class="section-label" style="justify-content:center; margin-bottom:14px;">Ton assistant style</div>
+    <h1>Trouve ton voile<br><em>parfait.</em></h1>
+    <p>Décris ta tenue ou envoie une photo — Saraya analyse et te conseille comme une vraie styliste.</p>
   </div>
 
-  <!-- ÉTAPE 1 — Couleur de la tenue -->
-  <div class="quiz-step active" id="step-1">
-    <h2>Quelle est la couleur<br>de ta <em>tenue ?</em></h2>
-    <p class="quiz-desc">Choisis la couleur dominante de ce que tu portes.</p>
-    <div class="options-grid" id="grid-couleur">
-      <div class="option-card" onclick="selectOption('couleur','noir',this)">
-        <div class="option-swatch swatch-noir"></div>
-        <div class="option-label">Noir</div>
-      </div>
-      <div class="option-card" onclick="selectOption('couleur','blanc',this)">
-        <div class="option-swatch swatch-blanc"></div>
-        <div class="option-label">Blanc / Crème</div>
-      </div>
-      <div class="option-card" onclick="selectOption('couleur','beige',this)">
-        <div class="option-swatch swatch-beige"></div>
-        <div class="option-label">Beige / Camel</div>
-      </div>
-      <div class="option-card" onclick="selectOption('couleur','bleu',this)">
-        <div class="option-swatch swatch-bleu"></div>
-        <div class="option-label">Bleu</div>
-      </div>
-      <div class="option-card" onclick="selectOption('couleur','vert',this)">
-        <div class="option-swatch swatch-vert"></div>
-        <div class="option-label">Vert</div>
-      </div>
-      <div class="option-card" onclick="selectOption('couleur','rose',this)">
-        <div class="option-swatch swatch-rose"></div>
-        <div class="option-label">Rose</div>
-      </div>
-      <div class="option-card" onclick="selectOption('couleur','bordeaux',this)">
-        <div class="option-swatch swatch-bordeaux"></div>
-        <div class="option-label">Bordeaux</div>
-      </div>
-      <div class="option-card" onclick="selectOption('couleur','marron',this)">
-        <div class="option-swatch swatch-marron"></div>
-        <div class="option-label">Marron</div>
-      </div>
-      <div class="option-card" onclick="selectOption('couleur','gris',this)">
-        <div class="option-swatch swatch-gris"></div>
-        <div class="option-label">Gris</div>
-      </div>
+  <div class="main-card fade-up delay-2">
+
+    <!-- TABS -->
+    <div class="tabs">
+      <button class="tab active" onclick="switchTab('text', this)">
+        ✍️ Décrire ma tenue
+      </button>
+      <button class="tab" onclick="switchTab('photo', this)">
+        📸 Envoyer une photo
+      </button>
     </div>
+
+    <!-- INPUT SECTION -->
+    <div id="input-section">
+
+      <!-- TEXT PANEL -->
+      <div class="panel active" id="panel-text">
+        <label class="tenue-label">Décris ta tenue du jour</label>
+        <textarea
+          class="tenue-textarea"
+          id="tenue-input"
+          placeholder="Ex : jean bleu ciel, haut bleu marine, chaussures blanches. Tenue casual pour aller en cours..."
+          maxlength="500"
+        ></textarea>
+      </div>
+
+      <!-- PHOTO PANEL -->
+      <div class="panel" id="panel-photo">
+        <label class="tenue-label">Photo de ta tenue</label>
+        <div class="upload-zone" id="upload-zone">
+          <input type="file" id="photo-input" accept="image/*" onchange="handlePhoto(event)">
+          <span class="upload-icon">🖼️</span>
+          <div class="upload-text">Clique ou glisse ta photo ici</div>
+          <div class="upload-sub">JPG, PNG — max 5MB</div>
+          <img id="preview-img" alt="Aperçu de ta tenue">
+          <button class="remove-photo" id="remove-btn" onclick="removePhoto(event)">✕</button>
+        </div>
+        <label class="tenue-label" style="margin-top:16px;">Détails supplémentaires (optionnel)</label>
+        <textarea
+          class="tenue-textarea"
+          id="photo-extra"
+          placeholder="Ex : c'est pour un mariage, je suis plutôt teint clair..."
+          style="min-height:70px;"
+          maxlength="300"
+        ></textarea>
+      </div>
+
+      <!-- OCCASION CHIPS -->
+      <div style="margin-top: 4px;">
+        <label class="tenue-label">Occasion</label>
+        <div class="chips-row" id="chips-row">
+          <button class="chip selected" onclick="selectChip(this, 'casual')">☀️ Casual</button>
+          <button class="chip" onclick="selectChip(this, 'professionnel')">💼 Professionnel</button>
+          <button class="chip" onclick="selectChip(this, 'occasion')">🌸 Occasion / Fête</button>
+          <button class="chip" onclick="selectChip(this, 'etudiante')">📚 Étudiante</button>
+        </div>
+      </div>
+
+      <button class="analyse-btn" id="analyse-btn" onclick="analyser()">
+        ✦ Analyser ma tenue
+      </button>
+      <div class="error-box" id="error-box"></div>
+    </div>
+
+    <!-- LOADING -->
+    <div class="loading" id="loading">
+      <div class="loading-spinner"></div>
+      <div class="loading-text">Saraya analyse ta tenue...</div>
+      <div class="loading-sub">Notre styliste IA prépare tes suggestions ✨</div>
+    </div>
+
+    <!-- RESULT -->
+    <div class="result-wrapper" id="result-wrapper">
+      <div class="result-header">
+        <div class="result-avatar">🧕</div>
+        <div>
+          <div class="result-title">Suggestion de ta styliste Saraya</div>
+          <div class="result-sub" id="result-occasion-label"></div>
+        </div>
+      </div>
+      <div class="result-body" id="result-body"></div>
+
+      <div class="shop-box">
+        <h3>Shoppe ta sélection 🛍️</h3>
+        <p>Des voiles sélectionnés selon tes suggestions, disponibles en quelques clics.</p>
+        <div class="shop-links">
+          <!-- TODO: remplace ces liens par tes vrais liens affiliés -->
+          <a href="https://www.amazon.fr/s?k=hijab+voile+femme+jersey" target="_blank" class="shop-link">Amazon ↗</a>
+          <a href="https://www.merrachi.com" target="_blank" class="shop-link secondary">Merrachi ↗</a>
+        </div>
+      </div>
+
+      <button class="retry-btn" onclick="recommencer()">↺ Analyser une autre tenue</button>
+    </div>
+
   </div>
-
-  <!-- ÉTAPE 2 — Occasion -->
-  <div class="quiz-step" id="step-2">
-    <h2>Pour quelle<br><em>occasion ?</em></h2>
-    <p class="quiz-desc">L'ambiance de la journée va tout changer.</p>
-    <div class="options-grid cols-2" id="grid-occasion">
-      <div class="option-card" onclick="selectOption('occasion','professionnel',this)">
-        <span class="option-emoji">💼</span>
-        <div class="option-label">Professionnel</div>
-        <div class="option-sub">Bureau, entretien</div>
-      </div>
-      <div class="option-card" onclick="selectOption('occasion','casual',this)">
-        <span class="option-emoji">☀️</span>
-        <div class="option-label">Casual</div>
-        <div class="option-sub">Quotidien, sortie</div>
-      </div>
-      <div class="option-card" onclick="selectOption('occasion','occasion',this)">
-        <span class="option-emoji">🌸</span>
-        <div class="option-label">Occasion</div>
-        <div class="option-sub">Mariage, fête, soirée</div>
-      </div>
-      <div class="option-card" onclick="selectOption('occasion','etudiante',this)">
-        <span class="option-emoji">📚</span>
-        <div class="option-label">Étudiante</div>
-        <div class="option-sub">Cours, campus</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ÉTAPE 3 — Style perso -->
-  <div class="quiz-step" id="step-3">
-    <h2>Ton style<br><em>personnel ?</em></h2>
-    <p class="quiz-desc">Comment tu te définirais en un mot ?</p>
-    <div class="options-grid cols-2" id="grid-style">
-      <div class="option-card" onclick="selectStyle('Minimaliste',this)">
-        <span class="option-emoji">🤍</span>
-        <div class="option-label">Minimaliste</div>
-        <div class="option-sub">Épuré, sobre</div>
-      </div>
-      <div class="option-card" onclick="selectStyle('Chic',this)">
-        <span class="option-emoji">👑</span>
-        <div class="option-label">Chic</div>
-        <div class="option-sub">Élégant, raffiné</div>
-      </div>
-      <div class="option-card" onclick="selectStyle('Colorée',this)">
-        <span class="option-emoji">🎨</span>
-        <div class="option-label">Colorée</div>
-        <div class="option-sub">Joyeux, expressif</div>
-      </div>
-      <div class="option-card" onclick="selectStyle('Cosy',this)">
-        <span class="option-emoji">🌿</span>
-        <div class="option-label">Cosy</div>
-        <div class="option-sub">Doux, confortable</div>
-      </div>
-    </div>
-    <button class="btn-primary" onclick="genererResultat()" style="width:100%;">
-      Voir mes suggestions ✦
-    </button>
-  </div>
-
-  <!-- ÉTAPE 4 — Résultat -->
-  <div class="quiz-step" id="step-4">
-    <div class="result-card">
-      <div class="result-tag">Ta suggestion Saraya</div>
-      <div class="result-recap" id="result-recap"></div>
-
-      <div class="result-section">
-        <div class="result-section-title">✦ Couleurs de voile idéales</div>
-        <div class="voile-chips" id="result-voiles"></div>
-      </div>
-
-      <div class="result-section">
-        <div class="result-section-title">✦ Matières recommandées</div>
-        <div class="matiere-chips" id="result-matiere"></div>
-      </div>
-
-      <div class="result-section">
-        <div class="result-section-title">✦ Comment le nouer</div>
-        <div class="nœud-box" id="result-nœud"></div>
-      </div>
-    </div>
-
-    <div class="shop-section">
-      <h3>Shoppe ta sélection 🛍️</h3>
-      <p>Des voiles soigneusement sélectionnés selon tes suggestions, disponibles en quelques clics.</p>
-      <!-- TODO: remplacer ces liens par tes liens affiliés réels -->
-      <a href="https://www.amazon.fr/s?k=hijab+voile+femme" target="_blank" class="shop-btn">
-        Voir les voiles →
-      </a>
-    </div>
-
-    <button class="btn-recommencer" onclick="recommencer()">
-      ↺ Refaire pour une autre tenue
-    </button>
-  </div>
-
 </div>
 
-<script src="../js/quiz.js"></script>
 <script>
-  // Lire les paramètres URL (occasion pré-sélectionnée depuis accueil)
-  document.addEventListener('DOMContentLoaded', () => {
-    const params = new URLSearchParams(window.location.search);
-    const occ = params.get('occasion');
-    if (occ) {
-      state.occasion = occ;
-    }
-  });
+// ============================================================
+//  SARAYA — AI Style Engine
+//  Utilise l'API Claude pour analyser la tenue et suggérer
+// ============================================================
 
-  // Sélection style (step 3 sans auto-avancer)
-  function selectStyle(value, el) {
-    el.closest('.options-grid').querySelectorAll('.option-card').forEach(c => c.classList.remove('selected'));
-    el.classList.add('selected');
-    state.style = value;
+let activeTab = 'text';
+let selectedOccasion = 'casual';
+let photoBase64 = null;
+let photoMime = null;
+
+// ---- TABS ----
+function switchTab(tab, btn) {
+  activeTab = tab;
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('panel-' + tab).classList.add('active');
+}
+
+// ---- CHIPS ----
+function selectChip(el, val) {
+  document.querySelectorAll('.chip').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedOccasion = val;
+}
+
+// ---- PHOTO ----
+function handlePhoto(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  if (file.size > 5 * 1024 * 1024) {
+    showError('Photo trop lourde (max 5MB)');
+    return;
+  }
+  const reader = new FileReader();
+  reader.onload = (ev) => {
+    const dataUrl = ev.target.result;
+    photoMime = file.type;
+    photoBase64 = dataUrl.split(',')[1];
+    const img = document.getElementById('preview-img');
+    img.src = dataUrl;
+    img.style.display = 'block';
+    document.getElementById('remove-btn').style.display = 'flex';
+    const zone = document.getElementById('upload-zone');
+    zone.classList.add('has-image');
+    zone.querySelector('.upload-icon').style.display = 'none';
+    zone.querySelector('.upload-text').style.display = 'none';
+    zone.querySelector('.upload-sub').style.display = 'none';
+  };
+  reader.readAsDataURL(file);
+}
+
+function removePhoto(e) {
+  e.stopPropagation();
+  photoBase64 = null;
+  photoMime = null;
+  document.getElementById('preview-img').style.display = 'none';
+  document.getElementById('preview-img').src = '';
+  document.getElementById('remove-btn').style.display = 'none';
+  document.getElementById('photo-input').value = '';
+  const zone = document.getElementById('upload-zone');
+  zone.classList.remove('has-image');
+  zone.querySelector('.upload-icon').style.display = 'block';
+  zone.querySelector('.upload-text').style.display = 'block';
+  zone.querySelector('.upload-sub').style.display = 'block';
+}
+
+// ---- ERROR ----
+function showError(msg) {
+  const el = document.getElementById('error-box');
+  el.textContent = msg;
+  el.classList.add('active');
+}
+function hideError() {
+  document.getElementById('error-box').classList.remove('active');
+}
+
+// ---- ANALYSER ----
+async function analyser() {
+  hideError();
+
+  const texte = document.getElementById('tenue-input').value.trim();
+  const extra = document.getElementById('photo-extra').value.trim();
+
+  // Validation
+  if (activeTab === 'text' && !texte) {
+    showError('Décris ta tenue avant de continuer 😊');
+    return;
+  }
+  if (activeTab === 'photo' && !photoBase64) {
+    showError('Ajoute une photo de ta tenue 📸');
+    return;
   }
 
-  // Override progress pour afficher le texte
-  const _updateProgress = updateProgress;
-  updateProgress = function(n) {
-    _updateProgress(n);
-    const el = document.getElementById('progress-text');
-    if (el) {
-      if (n <= 3) el.textContent = `Étape ${n} sur 3`;
-      else el.textContent = 'Résultat ✦';
-    }
-    const bar = document.getElementById('progress-bar');
-    if (bar) {
-      const pct = n === 4 ? 100 : ((n - 1) / 3) * 100;
-      bar.style.width = pct + '%';
-    }
+  // UI → loading
+  document.getElementById('input-section').style.display = 'none';
+  document.getElementById('loading').classList.add('active');
+
+  const occasionLabels = {
+    casual: 'Tenue casual',
+    professionnel: 'Tenue professionnelle',
+    occasion: 'Tenue de fête / occasion',
+    etudiante: 'Tenue étudiante'
   };
+
+  // Construire le prompt
+  const systemPrompt = `Tu es Saraya, une styliste experte et bienveillante spécialisée dans la mode pour les femmes voilées (hijab/foulard). 
+Tu maîtrises parfaitement :
+- La roue des couleurs et les harmonies chromatiques (couleurs analogues, complémentaires, triades)
+- Les règles de colorimétrie (dominante, tons chauds/froids, contrastes)
+- L'équilibre visuel d'une tenue (le voile étant au niveau du visage, il doit valoriser le teint)
+- Les matières et textures adaptées à chaque occasion
+- Les différentes façons de nouer un voile selon l'occasion
+
+Quand tu analyses une tenue, tu :
+1. Identifies les couleurs présentes et la dominante
+2. Expliques brièvement pourquoi tel voile irait bien (règle colorimétrique)
+3. Proposes 3 couleurs de voile avec une explication pour chacune
+4. Recommandes la matière idéale
+5. Donnes un conseil sur la façon de le nouer
+6. Termines par un encouragement chaleureux
+
+Tu es douce, enthousiaste, et tu parles comme une amie styliste — pas comme un robot. Tu utilises parfois des emojis légers. Tu t'exprimes en français.`;
+
+  const userText = activeTab === 'text'
+    ? `Ma tenue : ${texte}\nOccasion : ${occasionLabels[selectedOccasion]}`
+    : `Voici une photo de ma tenue.${extra ? '\nInformations supplémentaires : ' + extra : ''}\nOccasion : ${occasionLabels[selectedOccasion]}\nAnalyse les couleurs visibles et conseille-moi sur le voile idéal.`;
+
+  // Construire les messages pour l'API
+  let userContent;
+  if (activeTab === 'photo' && photoBase64) {
+    userContent = [
+      {
+        type: 'image',
+        source: {
+          type: 'base64',
+          media_type: photoMime,
+          data: photoBase64
+        }
+      },
+      { type: 'text', text: userText }
+    ];
+  } else {
+    userContent = userText;
+  }
+
+  try {
+    const response = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        system: systemPrompt,
+        messages: [{ role: 'user', content: userContent }]
+      })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error?.message || 'Erreur API');
+    }
+
+    const text = data.content.map(b => b.text || '').join('');
+
+    // Afficher le résultat
+    document.getElementById('loading').classList.remove('active');
+    document.getElementById('result-occasion-label').textContent = occasionLabels[selectedOccasion];
+    document.getElementById('result-body').textContent = text;
+    document.getElementById('result-wrapper').classList.add('active');
+
+  } catch (err) {
+    document.getElementById('loading').classList.remove('active');
+    document.getElementById('input-section').style.display = 'block';
+    showError('Une erreur est survenue. Réessaie dans quelques secondes 🙏');
+    console.error(err);
+  }
+}
+
+// ---- RECOMMENCER ----
+function recommencer() {
+  document.getElementById('result-wrapper').classList.remove('active');
+  document.getElementById('input-section').style.display = 'block';
+  document.getElementById('tenue-input').value = '';
+  document.getElementById('photo-extra').value = '';
+  removePhoto({ stopPropagation: () => {} });
+  hideError();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
 </script>
 </body>
 </html>
